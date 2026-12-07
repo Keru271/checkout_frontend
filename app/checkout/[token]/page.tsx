@@ -173,9 +173,9 @@ export default function CheckoutSummaryPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-slate-600 text-sm font-medium">
-          <Loader2 className="w-5 h-5 animate-spin text-slate-900" />
+      <div className="min-h-screen bg-[#FDFDFD] flex items-center justify-center">
+        <div className="flex items-center gap-3 text-[#2B2B2B] text-sm font-medium">
+          <Loader2 className="w-5 h-5 animate-spin text-[#B8460F]" />
           <span>Loading your checkout session...</span>
         </div>
       </div>
@@ -184,11 +184,17 @@ export default function CheckoutSummaryPage() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4">
-          <AlertTriangle className="w-10 h-10 text-rose-500 mx-auto" />
-          <h1 className="text-xl font-bold text-slate-900">Checkout Unavailable</h1>
-          <p className="text-sm text-slate-600">{errorMsg || 'This checkout session is invalid or expired.'}</p>
+      <div className="min-h-screen bg-[#FDFDFD] flex items-center justify-center p-6">
+        <div className="elo-paper-stack max-w-md w-full">
+          <div className="elo-paper-layer-2" />
+          <div className="elo-paper-layer-1" />
+          <div className="elo-paper-card bg-white rounded-3xl border border-black/10 p-8 text-center space-y-4 shadow-sm">
+            <AlertTriangle className="w-10 h-10 text-[#B8460F] mx-auto" />
+            <h1 className="text-xl font-semibold text-black">Checkout Unavailable</h1>
+            <p className="text-sm font-light text-[#2B2B2B]">
+              {errorMsg || 'This checkout session is invalid or expired.'}
+            </p>
+          </div>
         </div>
       </div>
     );
@@ -198,16 +204,16 @@ export default function CheckoutSummaryPage() {
     <CheckoutShell session={session} step="summary">
       <form onSubmit={handleContinueToPayment} className="space-y-6">
         {errorMsg && (
-          <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2">
+          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {/* Customer Info */}
-        <section className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <User className="w-4 h-4 text-slate-900" />
+        <section className="bg-white rounded-3xl border border-black/10 shadow-xs p-6 space-y-4">
+          <h2 className="text-base font-semibold text-black flex items-center gap-2 pb-3 border-b border-black/10">
+            <User className="w-4 h-4 text-[#B8460F]" />
             <span>Contact Information</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -260,9 +266,9 @@ export default function CheckoutSummaryPage() {
         </section>
 
         {/* Shipping Address */}
-        <section className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-slate-900" />
+        <section className="bg-white rounded-3xl border border-black/10 shadow-xs p-6 space-y-4">
+          <h2 className="text-base font-semibold text-black flex items-center gap-2 pb-3 border-b border-black/10">
+            <MapPin className="w-4 h-4 text-[#B8460F]" />
             <span>Shipping Address</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -420,19 +426,19 @@ export default function CheckoutSummaryPage() {
 
         {/* Shipping Method */}
         {session.shipping_methods.length > 0 && (
-          <section className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-3">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Truck className="w-4 h-4 text-slate-900" />
+          <section className="bg-white rounded-3xl border border-black/10 shadow-xs p-6 space-y-3">
+            <h2 className="text-base font-semibold text-black flex items-center gap-2 pb-3 border-b border-black/10">
+              <Truck className="w-4 h-4 text-[#B8460F]" />
               <span>Delivery Method</span>
             </h2>
             <div className="space-y-2.5">
               {session.shipping_methods.map((method) => (
                 <label
                   key={method.id}
-                  className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition-all ${
+                  className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
                     method.is_selected
-                      ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                      : 'border-slate-200 hover:border-slate-300'
+                      ? 'border-[#B8460F] bg-[#B8460F]/5 ring-1 ring-[#B8460F]'
+                      : 'border-black/10 hover:border-black/25'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -441,7 +447,7 @@ export default function CheckoutSummaryPage() {
                       name="shipping_method"
                       checked={method.is_selected}
                       onChange={() => handleSelectShipping(method.id)}
-                      className="text-slate-900 focus:ring-slate-900"
+                      className="accent-[#B8460F]"
                     />
                     <div>
                       <p className="text-sm font-semibold text-slate-900">{method.name}</p>
@@ -461,9 +467,9 @@ export default function CheckoutSummaryPage() {
 
         {/* Coupons */}
         {session.settings.allow_coupons && (
-          <section className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-3">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Tag className="w-4 h-4 text-slate-900" />
+          <section className="bg-white rounded-3xl border border-black/10 shadow-xs p-6 space-y-3">
+            <h2 className="text-base font-semibold text-black flex items-center gap-2 pb-3 border-b border-black/10">
+              <Tag className="w-4 h-4 text-[#B8460F]" />
               <span>Promo / Coupon Code</span>
             </h2>
 
@@ -499,7 +505,7 @@ export default function CheckoutSummaryPage() {
                   type="button"
                   onClick={handleApplyCoupon}
                   disabled={couponBusy || !couponInput.trim()}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-black disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2.5 rounded-full bg-white border border-black/15 hover:border-black/40 text-black text-xs font-semibold disabled:opacity-50 cursor-pointer transition-colors"
                 >
                   {couponBusy ? 'Applying...' : 'Apply'}
                 </button>
@@ -522,7 +528,7 @@ export default function CheckoutSummaryPage() {
           {session.return_url ? (
             <a
               href={session.return_url}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-900"
+              className="px-5 py-2.5 rounded-full bg-white border border-black/15 hover:border-black/40 text-xs font-medium text-black transition-colors"
             >
               ← Return to Storefront
             </a>
@@ -533,7 +539,8 @@ export default function CheckoutSummaryPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-[#00E5FF] text-sm font-bold shadow-sm flex items-center gap-2 transition-all disabled:opacity-60 cursor-pointer"
+            className="px-7 py-3.5 rounded-full text-white text-sm font-semibold shadow-md flex items-center gap-2 transition-all hover:opacity-95 disabled:opacity-60 cursor-pointer"
+            style={{ background: 'var(--elo-ember)' }}
           >
             {submitting ? (
               <Loader2 className="w-4 h-4 animate-spin" />

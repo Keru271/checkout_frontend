@@ -120,9 +120,9 @@ export default function CheckoutPaymentPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-slate-600 text-sm font-medium">
-          <Loader2 className="w-5 h-5 animate-spin text-slate-900" />
+      <div className="min-h-screen bg-[#FDFDFD] flex items-center justify-center">
+        <div className="flex items-center gap-3 text-[#2B2B2B] text-sm font-medium">
+          <Loader2 className="w-5 h-5 animate-spin text-[#B8460F]" />
           <span>Loading payment options...</span>
         </div>
       </div>
@@ -131,11 +131,17 @@ export default function CheckoutPaymentPage() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4">
-          <AlertTriangle className="w-10 h-10 text-rose-500 mx-auto" />
-          <h1 className="text-xl font-bold text-slate-900">Checkout Unavailable</h1>
-          <p className="text-sm text-slate-600">{errorMsg || 'Session expired or invalid.'}</p>
+      <div className="min-h-screen bg-[#FDFDFD] flex items-center justify-center p-6">
+        <div className="elo-paper-stack max-w-md w-full">
+          <div className="elo-paper-layer-2" />
+          <div className="elo-paper-layer-1" />
+          <div className="elo-paper-card bg-white rounded-3xl border border-black/10 p-8 text-center space-y-4 shadow-sm">
+            <AlertTriangle className="w-10 h-10 text-[#B8460F] mx-auto" />
+            <h1 className="text-xl font-semibold text-black">Checkout Unavailable</h1>
+            <p className="text-sm font-light text-[#2B2B2B]">
+              {errorMsg || 'Session expired or invalid.'}
+            </p>
+          </div>
         </div>
       </div>
     );
@@ -145,15 +151,15 @@ export default function CheckoutPaymentPage() {
     <CheckoutShell session={session} step="payment">
       <div className="space-y-6">
         {errorMsg && (
-          <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2">
+          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        <section className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <CreditCard className="w-4 h-4 text-slate-900" />
+        <section className="bg-white rounded-3xl border border-black/10 shadow-xs p-6 space-y-4">
+          <h2 className="text-base font-semibold text-black flex items-center gap-2 pb-3 border-b border-black/10">
+            <CreditCard className="w-4 h-4 text-[#B8460F]" />
             <span>Select Payment Method</span>
           </h2>
 
@@ -161,12 +167,12 @@ export default function CheckoutPaymentPage() {
             {methods.map((method) => (
               <label
                 key={method.id}
-                className={`block p-4 rounded-xl border transition-all ${
+                className={`block p-4 rounded-2xl border transition-all ${
                   !method.available
-                    ? 'border-slate-200 bg-slate-50 opacity-60 cursor-not-allowed'
+                    ? 'border-black/10 bg-slate-50 opacity-60 cursor-not-allowed'
                     : selectedMethod === method.id
-                    ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900 cursor-pointer'
-                    : 'border-slate-200 hover:border-slate-300 cursor-pointer'
+                    ? 'border-[#B8460F] bg-[#B8460F]/5 ring-1 ring-[#B8460F] cursor-pointer'
+                    : 'border-black/10 hover:border-black/25 cursor-pointer'
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -176,7 +182,7 @@ export default function CheckoutPaymentPage() {
                     disabled={!method.available}
                     checked={selectedMethod === method.id}
                     onChange={() => setSelectedMethod(method.id)}
-                    className="mt-1 text-slate-900 focus:ring-slate-900"
+                    className="mt-1 accent-[#B8460F]"
                   />
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
@@ -200,7 +206,7 @@ export default function CheckoutPaymentPage() {
           <button
             type="button"
             onClick={() => router.push(`/checkout/${token}`)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-black/15 hover:border-black/40 text-xs font-medium text-black transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Summary</span>
@@ -210,7 +216,8 @@ export default function CheckoutPaymentPage() {
             type="button"
             disabled={processing || !selectedMethod}
             onClick={handlePayNow}
-            className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-black text-[#00E5FF] text-sm font-bold shadow-sm flex items-center gap-2 transition-all disabled:opacity-60 cursor-pointer"
+            className="px-7 py-3.5 rounded-full text-white text-sm font-semibold shadow-md flex items-center gap-2 transition-all hover:opacity-95 disabled:opacity-60 cursor-pointer"
+            style={{ background: 'var(--elo-ember)' }}
           >
             {processing ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -230,50 +237,55 @@ export default function CheckoutPaymentPage() {
 
       {/* Gateway Authorization Modal */}
       {sandboxAttempt && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 space-y-5 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                  {sandboxAttempt.gateway} Secure Gateway
-                </p>
-                <h3 className="text-lg font-bold text-slate-900">Complete Payment</h3>
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="elo-paper-stack max-w-md w-full">
+            <div className="elo-paper-layer-2" />
+            <div className="elo-paper-layer-1" />
+            <div className="elo-paper-card bg-white rounded-3xl border border-black/10 p-6 space-y-5 shadow-2xl">
+              <div className="flex items-center justify-between border-b border-black/10 pb-3">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B8460F]">
+                    {sandboxAttempt.gateway} Secure Gateway
+                  </p>
+                  <h3 className="text-lg font-semibold text-black">Complete Payment</h3>
+                </div>
+                <span className="text-base font-semibold text-black">
+                  {formatMoney(session.pricing.grand_total, session.currency)}
+                </span>
               </div>
-              <span className="text-base font-bold text-slate-900">
-                {formatMoney(session.pricing.grand_total, session.currency)}
-              </span>
-            </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 text-slate-600">
-              <p>
-                <span className="font-semibold text-slate-800">Method:</span>{' '}
-                {sandboxAttempt.paymentMethod}
-              </p>
-              <p>
-                <span className="font-semibold text-slate-800">Provider Order:</span>{' '}
-                <code className="font-mono">{sandboxAttempt.providerOrderId}</code>
-              </p>
-            </div>
+              <div className="p-4 rounded-2xl bg-[#FDFDFD] border border-black/10 text-xs space-y-1.5 text-[#2B2B2B]">
+                <p>
+                  <span className="font-semibold text-black">Method:</span>{' '}
+                  {sandboxAttempt.paymentMethod}
+                </p>
+                <p>
+                  <span className="font-semibold text-black">Provider Order:</span>{' '}
+                  <code className="font-mono">{sandboxAttempt.providerOrderId}</code>
+                </p>
+              </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <button
-                type="button"
-                disabled={processing}
-                onClick={() => handleVerifyGateway(true)}
-                className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Authorize Payment</span>
-              </button>
-              <button
-                type="button"
-                disabled={processing}
-                onClick={() => handleVerifyGateway(false)}
-                className="py-3 px-4 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <XCircle className="w-4 h-4" />
-                <span>Simulate Fail</span>
-              </button>
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <button
+                  type="button"
+                  disabled={processing}
+                  onClick={() => handleVerifyGateway(true)}
+                  className="flex-1 py-3 px-5 rounded-full text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                  style={{ background: 'var(--elo-ember)' }}
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Authorize Payment</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={processing}
+                  onClick={() => handleVerifyGateway(false)}
+                  className="py-3 px-5 rounded-full border border-black/15 hover:border-black/40 bg-white text-black text-sm font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <XCircle className="w-4 h-4 text-rose-600" />
+                  <span>Simulate Fail</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

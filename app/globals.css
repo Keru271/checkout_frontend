@@ -1,7 +1,123 @@
 @import "tailwindcss";
 
+:root {
+  --elo-page: #fdfdfd;
+  --elo-ink: #000000;
+  --elo-lead: #2b2b2b;
+  --elo-brand: #b8460f;
+  --elo-ember: radial-gradient(circle at 22% 18%, rgb(176, 64, 18), rgb(46, 13, 4));
+  --elo-tangerine: linear-gradient(135deg, rgb(236, 96, 28), rgb(250, 150, 56));
+  --elo-rust: radial-gradient(circle at 78% 18%, rgb(132, 52, 22), rgb(24, 9, 5));
+}
+
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--elo-page);
+  color: var(--elo-ink);
+  font-family: var(--font-lexend), "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@keyframes eloRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eloFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes eloRuleDraw {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.elo-rise {
+  animation: eloRise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.elo-fade {
+  animation: eloFade 480ms ease-out both;
+}
+
+.elo-rule {
+  transform-origin: center;
+  animation: eloRuleDraw 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.elo-paper-stack {
+  position: relative;
+}
+
+.elo-paper-layer-1,
+.elo-paper-layer-2 {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.elo-paper-layer-1 {
+  transform: translate(0, 8px) scale(0.975);
+  background: rgba(184, 70, 15, 0.12);
+  border: 1px solid rgba(184, 70, 15, 0.16);
+}
+
+.elo-paper-layer-2 {
+  transform: translate(0, 15px) scale(0.95);
+  background: rgba(184, 70, 15, 0.06);
+  border: 1px solid rgba(184, 70, 15, 0.1);
+}
+
+.elo-paper-stack:hover .elo-paper-card {
+  transform: translateY(-3px);
+}
+
+.elo-paper-stack:hover .elo-paper-layer-1 {
+  transform: translate(-3px, 11px) scale(0.975) rotate(-0.6deg);
+}
+
+.elo-paper-stack:hover .elo-paper-layer-2 {
+  transform: translate(4px, 20px) scale(0.95) rotate(0.8deg);
+}
+
+.elo-paper-card {
+  position: relative;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elo-rise,
+  .elo-fade,
+  .elo-rule {
+    animation: none !important;
+  }
+
+  .elo-paper-card,
+  .elo-paper-layer-1,
+  .elo-paper-layer-2 {
+    transition: none !important;
+  }
+
+  .elo-paper-stack:hover .elo-paper-card,
+  .elo-paper-stack:hover .elo-paper-layer-1,
+  .elo-paper-stack:hover .elo-paper-layer-2 {
+    transform: none !important;
+  }
 }
